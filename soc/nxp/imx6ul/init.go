@@ -122,8 +122,6 @@ func init() {
 		ENET1 = &enet.ENET{
 			Index:     1,
 			Base:      ENET1_BASE,
-			CCGR:      CCM_CCGR0,
-			CG:        CCGRx_CG6,
 			Clock:     GetPeripheralClock,
 			IRQ:       ENET1_IRQ,
 			EnablePLL: EnableENETPLL,
@@ -133,11 +131,24 @@ func init() {
 		ENET2 = &enet.ENET{
 			Index:     2,
 			Base:      ENET2_BASE,
-			CCGR:      CCM_CCGR0,
-			CG:        CCGRx_CG6,
 			Clock:     GetPeripheralClock,
 			IRQ:       ENET2_IRQ,
 			EnablePLL: EnableENETPLL,
+		}
+
+		switch Family {
+		case IMX6UL:
+			ENET1.CCGR = CCM_CCGR3
+			ENET1.CG = CCGRx_CG2
+
+			ENET2.CCGR = CCM_CCGR3
+			ENET2.CG = CCGRx_CG2
+		case IMX6ULL:
+			ENET1.CCGR = CCM_CCGR0
+			ENET1.CG = CCGRx_CG6
+
+			ENET2.CCGR = CCM_CCGR0
+			ENET2.CG = CCGRx_CG6
 		}
 	}
 
